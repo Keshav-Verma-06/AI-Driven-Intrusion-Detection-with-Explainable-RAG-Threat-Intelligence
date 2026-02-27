@@ -1,0 +1,24 @@
+{
+  "total_samples": 133,
+  "n_features": 10,
+  "feature_names": [
+    "conn_rate",
+    "byte_rate",
+    "port_entropy",
+    "error_ratio",
+    "avg_packet_size",
+    "flow_duration_variance",
+    "unique_dest_count",
+    "severity_mean",
+    "event_count",
+    "window_duration_sec"
+  ],
+  "benign_ratio": 0.7,
+  "train_val_split": 0.8,
+  "train_samples": 74,
+  "val_samples": 19,
+  "test_samples": 40,
+  "test_benign": 8,
+  "test_attack": 32,
+  "random_seed": 42
+}

@@ -1,0 +1,10 @@
+{
+  "text": "-j DROP iptables-save > /etc/iptables/rules.v4 ``` ## Investigation Queries ### Splunk Query ```spl index=firewall (action=blocked OR action=denied) src_ip=[attacker_ip] | stats count by dest_port | sort -count ``` ### Elastic Query ```json { \"query\": { \"bool\": { \"must\": [ {\"match\": {\"source.ip\": \"[attacker_ip]\"}}, {\"range\": {\"@timestamp\": {\"gte\": \"now-24h\"}}} ] } } } ```\n\n## Escalation Criteria\nEscalate to Tier 2/Incident Commander if:\n- Scan originates from internal system\n- More than 1000 hosts/ports targeted\n- Scan targeting critical infrastructure\n- Evidence of successful connection during scan\n- Attribution to known threat actor\n\n## Post-Incident Actions\n1. Update firewall rules if exposure identified\n2. Review and harden exposed services\n3. Add source IP to long-term block list\n4. Update threat intel with IOCs\n5. Document lessons learned\n\n## References\n- MITRE ATT&CK T1046\n- NIST SP 800-61 Section 3.2.7\n- Company Security Policy §4.3",
+  "metadata": {
+    "source": "SOC_Playbook_Port_Scan_Response.md",
+    "type": "soc_playbook",
+    "title": "Port Scan Response",
+    "section": "References",
+    "chunk_id": "d5a13805942c"
+  }
+}

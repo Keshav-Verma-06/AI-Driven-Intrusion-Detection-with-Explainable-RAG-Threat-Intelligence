@@ -1,0 +1,346 @@
+# AI-SOC Production Docker Compose
+# Full Stack with Observability, Security & Resilience
+# Run with: docker-compose -f docker-compose.prod.yml up --build -d
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-healthcheck-defaults: &healthcheck-defaults
+  interval: 30s
+  timeout: 10s
+  retries: 3
+  start_period: 40s
+
+services:
+  # ============================================================
+  # Infrastructure Services
+  # ============================================================
+  
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    container_name: ids-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    networks:
+      - soc-network
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "2181"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    container_name: ids-kafka
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    ports:
+      - "9092:9092"
+      - "9093:9093"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_JMX_PORT: 9101
+      KAFKA_JMX_HOSTNAME: localhost
+    networks:
+      - soc-network
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9092"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+
+  # ============================================================
+  # Module 1: Data Ingestion Service
+  # ============================================================
+  
+  ingestion-app:
+    build:
+      context: ./module_1_ingestion
+      dockerfile: Dockerfile
+    container_name: ids-ingestion
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
+      - PYTHONUNBUFFERED=1
+      - SERVICE_NAME=ingestion-service
+      - LOG_LEVEL=INFO
+      - API_KEY_SECRET=${API_KEY_SECRET:-dev-key-12345}
+      - ENABLE_METRICS=true
+    networks:
+      - soc-network
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    healthcheck:
+      <<: *healthcheck-defaults
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+    restart: unless-stopped
+
+  # ============================================================
+  # Module 2: Feature Engineering Service
+  # ============================================================
+  
+  feature-engine:
+    build:
+      context: ./module_2_feature_engineering
+      dockerfile: Dockerfile
+    container_name: ids-feature-engine
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports:
+      - "8001:8001"
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
+      - PYTHONUNBUFFERED=1
+      - SERVICE_NAME=feature-engine
+      - LOG_LEVEL=INFO
+      - ENABLE_METRICS=true
+    volumes:
+      - ./module_2_feature_engineering/data:/app/data
+    networks:
+      - soc-network
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    healthcheck:
+      <<: *healthcheck-defaults
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+    restart: unless-stopped
+
+  # ============================================================
+  # Module 4: RAG Explainability Service
+  # ============================================================
+  
+  rag-service:
+    build:
+      context: ./module_4_rag_explainability
+      dockerfile: Dockerfile
+    container_name: rag-explainability
+    ports:
+      - "8003:8003"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LLM_PROVIDER=template
+      - SERVICE_NAME=rag-service
+      - LOG_LEVEL=INFO
+      - API_KEY_SECRET=${API_KEY_SECRET:-dev-key-12345}
+      - ENABLE_SECURITY=true
+      - ENABLE_METRICS=true
+      - RATE_LIMIT_PER_MINUTE=100
+      - ALLOW_INTERNAL_BYPASS=true
+    volumes:
+      - ./module_4_rag_explainability/vector_store:/app/vector_store
+      - ./module_4_rag_explainability/knowledge_base:/app/knowledge_base:ro
+      - ./logs:/app/logs
+    networks:
+      - soc-network
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    healthcheck:
+      <<: *healthcheck-defaults
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+    restart: unless-stopped
+
+  # ============================================================
+  # Module 5: SOC Dashboard
+  # ============================================================
+  
+  dashboard:
+    build:
+      context: ./module_5_dashboard
+      dockerfile: Dockerfile
+    container_name: soc-dashboard
+    depends_on:
+      rag-service:
+        condition: service_healthy
+    ports:
+      - "8501:8501"
+    environment:
+      - RAG_API_URL=http://rag-service:8003
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - SERVICE_NAME=dashboard
+      - LOG_LEVEL=INFO
+      - API_KEY_SECRET=${API_KEY_SECRET:-dev-key-12345}
+    volumes:
+      - ./module_5_dashboard/data:/app/data
+      - ./module_4_rag_explainability/reports:/app/reports:ro
+      - ./module_2_feature_engineering/data:/app/features:ro
+      - ./logs:/app/logs
+    networks:
+      - soc-network
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    healthcheck:
+      <<: *healthcheck-defaults
+      test: ["CMD", "curl", "-f", "http://localhost:8501/healthz"]
+    restart: unless-stopped
+
+  # ============================================================
+  # Observability Stack
+  # ============================================================
+  
+  prometheus:
+    image: prom/prometheus:v2.47.0
+    container_name: soc-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./module_6_observability_security/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=15d'
+      - '--web.enable-lifecycle'
+    networks:
+      - soc-network
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    healthcheck:
+      <<: *healthcheck-defaults
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9090/-/healthy"]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:10.1.0
+    container_name: soc-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_SERVER_ROOT_URL=http://localhost:3000
+      - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-piechart-panel
+    volumes:
+      - ./module_6_observability_security/monitoring/grafana-datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
+      - ./module_6_observability_security/monitoring/grafana-dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml:ro
+      - ./module_6_observability_security/monitoring/grafana-dashboard.json:/etc/grafana/provisioning/dashboards/soc-dashboard.json:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - soc-network
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    healthcheck:
+      <<: *healthcheck-defaults
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000/api/health"]
+    restart: unless-stopped
+
+  # ============================================================
+  # Container Metrics Collection (Optional)
+  # ============================================================
+  
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.47.0
+    container_name: soc-cadvisor
+    privileged: true
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    networks:
+      - soc-network
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 256M
+    restart: unless-stopped
+
+networks:
+  soc-network:
+    driver: bridge
+    name: soc-network
+
+volumes:
+  prometheus-data:
+    driver: local
+  grafana-data:
+    driver: local

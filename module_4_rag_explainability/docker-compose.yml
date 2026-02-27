@@ -1,0 +1,55 @@
+# Module 4: RAG-Based Threat Intelligence
+# Standalone docker-compose for development/testing
+
+version: '3.8'
+
+services:
+  rag-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rag-explainability
+    ports:
+      - "8003:8003"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LLM_PROVIDER=template
+      # For Ollama, set these:
+      # - LLM_PROVIDER=ollama
+      # - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      # For OpenAI, set:
+      # - LLM_PROVIDER=openai
+      # - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      # Persist vector store
+      - ./vector_store:/app/vector_store
+      # Mount knowledge base for updates
+      - ./knowledge_base:/app/knowledge_base:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Optional: Ollama for local LLM
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-server
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # Uncomment to auto-pull model on start
+    # command: >
+    #   sh -c "ollama pull llama3.2:3b && ollama serve"
+    profiles:
+      - with-llm
+
+volumes:
+  ollama_data:
+
+networks:
+  default:
+    name: threat-detection-network
+    external: true

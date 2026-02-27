@@ -1,0 +1,11 @@
+{
+  "text": "service or scrubbing center 2. **Traffic Analysis**: Identify attack vectors and source characteristics 3. **Upstream Filtering**: Request ISP-level null routing or filtering for attack traffic 4. **Service Scaling**: Auto-scale if cloud-based, redirect traffic if possible 5. **Communication**: Notify stakeholders of service degradation 6. **Documentation**: Capture packet samples for forensic analysis\n\n## Impact Assessment\n- **Availability**: Direct impact on service availability (potential 100% downtime)\n- **Financial**: Revenue loss during outage, mitigation service costs\n- **Reputation**: Customer trust erosion, SLA violations\n- **Operational**: Staff overtime for incident response\n\n## Related Techniques\n- T1499: Endpoint Denial of Service\n- T1498.001: Direct Network Flood\n- T1498.002: Reflection Amplification\n\n## References\n- MITRE ATT&CK: https://attack.mitre.org/techniques/T1498/\n- NIST SP 800-61: Computer Security Incident Handling Guide\n- US-CERT: Understanding Denial-of-Service Attacks",
+  "metadata": {
+    "source": "T1498_Network_Denial_of_Service.md",
+    "type": "mitre_attack",
+    "technique_id": "T1498",
+    "title": "Network Denial of Service",
+    "section": "References",
+    "chunk_id": "fc9c21f47603"
+  }
+}

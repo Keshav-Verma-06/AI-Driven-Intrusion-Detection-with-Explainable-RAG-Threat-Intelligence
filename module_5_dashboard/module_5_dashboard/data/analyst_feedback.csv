@@ -1,0 +1,2 @@
+alert_id,decision,timestamp,analyst_notes,attack_type,anomaly_score,source_ip,mitre_id
+TEST-INT-1772193595,TRUE_POSITIVE,2026-02-27T17:29:55.651226,Integration test,Port Scan,0.85,192.168.1.100,T1046

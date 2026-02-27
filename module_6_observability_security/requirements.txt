@@ -1,0 +1,27 @@
+# Module 6: Production Hardening, Observability & Security
+# Core dependencies
+
+# Prometheus metrics
+prometheus-client>=0.17.0
+
+# JWT Authentication
+python-jose[cryptography]>=3.3.0
+
+# Password hashing
+passlib[bcrypt]>=1.7.4
+
+# Structured logging
+structlog>=23.1.0
+
+# Rate limiting
+slowapi>=0.1.8
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# FastAPI (if not already installed)
+fastapi>=0.100.0
+uvicorn>=0.23.0
+
+# HTTP client for health checks
+httpx>=0.24.0

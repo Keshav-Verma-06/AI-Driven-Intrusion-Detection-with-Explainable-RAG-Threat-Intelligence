@@ -1,0 +1,21 @@
+# Module 5: Visual SOC Dashboard
+# Frontend and visualization
+streamlit>=1.28.0
+plotly>=5.17.0
+
+# Data processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# HTTP client for backend communication
+requests>=2.31.0
+
+# ML utilities
+joblib>=1.3.0
+scikit-learn>=1.3.0
+
+# Kafka (optional, for real-time stream)
+kafka-python>=2.0.2
+
+# Date/time utilities
+python-dateutil>=2.8.2

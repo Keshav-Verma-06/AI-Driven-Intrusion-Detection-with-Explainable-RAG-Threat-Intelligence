@@ -1,0 +1,30 @@
+# Module 2: Real-Time Feature Engineering & Session Aggregation
+# Dependencies for streaming Kafka consumer and feature computation
+
+# Core Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Machine Learning & Scaling
+scikit-learn>=1.3.0
+
+# Async Kafka Consumer
+aiokafka>=0.8.0
+
+# Redis for distributed state (optional, can use in-memory for prototype)
+redis>=4.5.0
+
+# Parquet file storage
+pyarrow>=14.0.0
+
+# Serialization
+orjson>=3.9.0
+
+# Configuration
+python-dotenv>=1.0.0
+
+# Logging
+structlog>=23.0.0
+
+# Type hints
+typing-extensions>=4.5.0

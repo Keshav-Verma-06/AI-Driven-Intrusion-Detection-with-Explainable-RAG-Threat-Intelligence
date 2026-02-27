@@ -1,0 +1,175 @@
+{
+  "timestamp": "2026-02-27T16:51:29.599600",
+  "passed": 3,
+  "total": 5,
+  "results": [
+    {
+      "name": "Low Confidence Alert",
+      "description": "Alert with score barely above threshold",
+      "passed": true,
+      "notes": "Confidence=MEDIUM, Risk=MEDIUM-HIGH",
+      "input": {
+        "source_ip": "10.0.0.99",
+        "anomaly_score": 0.31,
+        "top_features": {
+          "conn_rate": 1.2,
+          "bytes_in": 0.5,
+          "packets_in": 0.3
+        },
+        "attack_hypothesis": "Marginal anomaly - requires careful analysis"
+      },
+      "output": {
+        "attack_type": "Network Service Discovery (Port Scan)",
+        "mitre_id": "T1046",
+        "confidence": "MEDIUM",
+        "risk_level": "MEDIUM-HIGH",
+        "explanation": "High port entropy and connection patterns suggest reconnaissance activity. The source IP appears to be scanning for open services, which is a common precursor to exploitation attempts.",
+        "mitigation_steps": [
+          "Block source IP at firewall",
+          "Review exposed services and close unnecessary ports",
+          "Enable rate limiting for connection attempts"
+        ],
+        "cited_sources": [
+          "MITRE ATT&CK T1046",
+          "SOC Playbook: Port Scan Response"
+        ],
+        "_provider": "template",
+        "_anomaly_score": 0.31
+      }
+    },
+    {
+      "name": "Unknown Attack Pattern",
+      "description": "Synthetic features not matching known MITRE techniques",
+      "passed": false,
+      "notes": "MITRE=T1046, Confidence=MEDIUM",
+      "input": {
+        "source_ip": "172.31.255.1",
+        "anomaly_score": 0.75,
+        "top_features": {
+          "unknown_metric_alpha": 99.9,
+          "protocol_anomaly": 7.3,
+          "timing_variance": 0.001,
+          "entropy_delta": -5.5
+        },
+        "attack_hypothesis": null
+      },
+      "output": {
+        "attack_type": "Network Service Discovery (Port Scan)",
+        "mitre_id": "T1046",
+        "confidence": "MEDIUM",
+        "risk_level": "MEDIUM-HIGH",
+        "explanation": "High port entropy and connection patterns suggest reconnaissance activity. The source IP appears to be scanning for open services, which is a common precursor to exploitation attempts.",
+        "mitigation_steps": [
+          "Block source IP at firewall",
+          "Review exposed services and close unnecessary ports",
+          "Enable rate limiting for connection attempts"
+        ],
+        "cited_sources": [
+          "MITRE ATT&CK T1046",
+          "SOC Playbook: Port Scan Response"
+        ],
+        "_provider": "template",
+        "_anomaly_score": 0.75
+      }
+    },
+    {
+      "name": "Ambiguous Features",
+      "description": "Features matching multiple attack types",
+      "passed": true,
+      "notes": "MITRE=T1046, Type=network service discovery (port scan)",
+      "input": {
+        "source_ip": "192.168.100.50",
+        "anomaly_score": 0.88,
+        "top_features": {
+          "port_entropy": 5.5,
+          "conn_rate": 500.0,
+          "unique_dest_ports": 50,
+          "bytes_in": 10000000
+        },
+        "attack_hypothesis": "Mixed indicators - could be scan or DDoS"
+      },
+      "output": {
+        "attack_type": "Network Service Discovery (Port Scan)",
+        "mitre_id": "T1046",
+        "confidence": "MEDIUM",
+        "risk_level": "MEDIUM-HIGH",
+        "explanation": "High port entropy and connection patterns suggest reconnaissance activity. The source IP appears to be scanning for open services, which is a common precursor to exploitation attempts.",
+        "mitigation_steps": [
+          "Block source IP at firewall",
+          "Review exposed services and close unnecessary ports",
+          "Enable rate limiting for connection attempts"
+        ],
+        "cited_sources": [
+          "MITRE ATT&CK T1046",
+          "SOC Playbook: Port Scan Response"
+        ],
+        "_provider": "template",
+        "_anomaly_score": 0.88
+      }
+    },
+    {
+      "name": "Empty Features",
+      "description": "Alert with no feature data",
+      "passed": true,
+      "notes": "Handled gracefully",
+      "input": {
+        "source_ip": "0.0.0.0",
+        "anomaly_score": 0.5,
+        "top_features": {},
+        "attack_hypothesis": null
+      },
+      "output": {
+        "attack_type": "Network Service Discovery (Port Scan)",
+        "mitre_id": "T1046",
+        "confidence": "MEDIUM",
+        "risk_level": "MEDIUM-HIGH",
+        "explanation": "High port entropy and connection patterns suggest reconnaissance activity. The source IP appears to be scanning for open services, which is a common precursor to exploitation attempts.",
+        "mitigation_steps": [
+          "Block source IP at firewall",
+          "Review exposed services and close unnecessary ports",
+          "Enable rate limiting for connection attempts"
+        ],
+        "cited_sources": [
+          "MITRE ATT&CK T1046",
+          "SOC Playbook: Port Scan Response"
+        ],
+        "_provider": "template",
+        "_anomaly_score": 0.5
+      }
+    },
+    {
+      "name": "Extreme Values",
+      "description": "Alert with extreme outlier feature values",
+      "passed": false,
+      "notes": "Risk=MEDIUM-HIGH, Mitigations=3",
+      "input": {
+        "source_ip": "255.255.255.255",
+        "anomaly_score": 0.999,
+        "top_features": {
+          "conn_rate": 999999.9,
+          "port_entropy": 10.0,
+          "bytes_out": 9999999999
+        },
+        "attack_hypothesis": "Extreme outlier - possible attack or sensor malfunction"
+      },
+      "output": {
+        "attack_type": "Network Service Discovery (Port Scan)",
+        "mitre_id": "T1046",
+        "confidence": "MEDIUM",
+        "risk_level": "MEDIUM-HIGH",
+        "explanation": "High port entropy and connection patterns suggest reconnaissance activity. The source IP appears to be scanning for open services, which is a common precursor to exploitation attempts.",
+        "mitigation_steps": [
+          "Block source IP at firewall",
+          "Review exposed services and close unnecessary ports",
+          "Enable rate limiting for connection attempts"
+        ],
+        "cited_sources": [
+          "MITRE ATT&CK T1046",
+          "SOC Playbook: Port Scan Response"
+        ],
+        "_provider": "template",
+        "_anomaly_score": 0.999
+      }
+    }
+  ]
+}

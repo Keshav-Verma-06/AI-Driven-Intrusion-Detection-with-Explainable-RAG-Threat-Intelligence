@@ -1,0 +1,23 @@
+{
+  "threshold_used": 0.05730150095799358,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1_score": 1.0,
+  "accuracy": 1.0,
+  "false_positive_rate": 0.0,
+  "true_negative_rate": 1.0,
+  "confusion_matrix": [
+    [
+      8,
+      0
+    ],
+    [
+      0,
+      32
+    ]
+  ],
+  "target_met": true,
+  "test_samples": 40,
+  "attack_samples": 32,
+  "benign_samples": 8
+}

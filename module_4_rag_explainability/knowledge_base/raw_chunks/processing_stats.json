@@ -1,0 +1,62 @@
+{
+  "documents_processed": 10,
+  "total_chunks": 21,
+  "chunks_by_type": {
+    "cve": 3,
+    "nist_guidance": 2,
+    "soc_playbook": 7,
+    "mitre_attack": 9
+  },
+  "files": [
+    {
+      "name": "CVE_Examples.md",
+      "chunks": 3,
+      "type": "cve"
+    },
+    {
+      "name": "NIST_SP_800_61_Incident_Handling.md",
+      "chunks": 2,
+      "type": "nist_guidance"
+    },
+    {
+      "name": "SOC_Playbook_Brute_Force_Lockout.md",
+      "chunks": 3,
+      "type": "soc_playbook"
+    },
+    {
+      "name": "SOC_Playbook_DDoS_Mitigation.md",
+      "chunks": 2,
+      "type": "soc_playbook"
+    },
+    {
+      "name": "SOC_Playbook_Port_Scan_Response.md",
+      "chunks": 2,
+      "type": "soc_playbook"
+    },
+    {
+      "name": "T1046_Network_Service_Discovery.md",
+      "chunks": 1,
+      "type": "mitre_attack"
+    },
+    {
+      "name": "T1048_Exfiltration_Over_Alternative_Protocol.md",
+      "chunks": 2,
+      "type": "mitre_attack"
+    },
+    {
+      "name": "T1071_Application_Layer_Protocol.md",
+      "chunks": 2,
+      "type": "mitre_attack"
+    },
+    {
+      "name": "T1110_Brute_Force.md",
+      "chunks": 2,
+      "type": "mitre_attack"
+    },
+    {
+      "name": "T1498_Network_Denial_of_Service.md",
+      "chunks": 2,
+      "type": "mitre_attack"
+    }
+  ]
+}

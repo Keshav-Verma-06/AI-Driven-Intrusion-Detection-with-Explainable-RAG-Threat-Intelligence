@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-02-27T17:30:01.852977",
+  "summary": {
+    "passed": 6,
+    "total": 7
+  },
+  "results": [
+    {
+      "test": "RAG API Health Check",
+      "passed": true,
+      "message": "API healthy with 21 documents",
+      "timestamp": "2026-02-27T17:29:53.178822"
+    },
+    {
+      "test": "RAG Explain Endpoint",
+      "passed": true,
+      "message": "MITRE ID: T1046, Attack: Network Service Discovery (Por...",
+      "timestamp": "2026-02-27T17:29:55.642381"
+    },
+    {
+      "test": "Dashboard Load",
+      "passed": true,
+      "message": "Dashboard loaded successfully",
+      "timestamp": "2026-02-27T17:29:55.647864"
+    },
+    {
+      "test": "Dashboard Health Check",
+      "passed": true,
+      "message": "Streamlit health endpoint OK",
+      "timestamp": "2026-02-27T17:29:55.650398"
+    },
+    {
+      "test": "Feedback Storage",
+      "passed": true,
+      "message": "Feedback saved: TEST-INT-1772193595",
+      "timestamp": "2026-02-27T17:29:55.659430"
+    },
+    {
+      "test": "RAG Latency (<500ms)",
+      "passed": false,
+      "message": "Latency too high: 2063ms",
+      "timestamp": "2026-02-27T17:29:57.722797"
+    },
+    {
+      "test": "MITRE Mapping Accuracy",
+      "passed": true,
+      "message": "Accuracy: 50% (1/2)",
+      "timestamp": "2026-02-27T17:30:01.851105"
+    }
+  ]
+}

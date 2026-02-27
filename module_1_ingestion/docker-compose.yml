@@ -1,0 +1,207 @@
+# Docker Compose for Module 1: Data Ingestion & Normalization Layer
+#
+# Services:
+#   - zookeeper: Kafka coordination (required for Kafka)
+#   - kafka: Message broker for log streaming
+#   - app: FastAPI ingestion service
+#   - kafka-ui: Web UI for Kafka monitoring (optional)
+#
+# Usage:
+#   Start all services:     docker-compose up -d
+#   View logs:              docker-compose logs -f app
+#   Stop all services:      docker-compose down
+#   Clean up volumes:       docker-compose down -v
+#
+# Network:
+#   All services communicate on the 'ids-network' bridge network.
+#   Kafka is accessible from host at localhost:9092.
+
+services:
+  # ==========================================================================
+  # Zookeeper - Kafka Coordination Service
+  # ==========================================================================
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: ids-zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper
+    networks:
+      - ids-network
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "2181"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Kafka - Message Broker
+  # ==========================================================================
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: ids-kafka
+    ports:
+      - "9092:9092"
+      - "9093:9093"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,EXTERNAL://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 1
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_LOG_RETENTION_HOURS: 168
+    volumes:
+      - kafka_data:/var/lib/kafka
+    networks:
+      - ids-network
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "kafka-topics", "--bootstrap-server", "localhost:9092", "--list"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  # ==========================================================================
+  # IDS Ingestion App - FastAPI Service
+  # ==========================================================================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ids-ingestion-app
+    ports:
+      - "8000:8000"
+    environment:
+      # API Configuration
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - API_TITLE=IDS Log Ingestion API
+      - API_VERSION=1.0.0
+      - DEBUG_MODE=false
+      
+      # Kafka Configuration
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - KAFKA_TOPIC_NORMALIZED_LOGS=normalized_logs
+      - KAFKA_CLIENT_ID=ids-ingestion-producer
+      - KAFKA_ACKS=all
+      - KAFKA_RETRIES=5
+      - KAFKA_RETRY_BACKOFF_MS=1000
+      
+      # Circuit Breaker Configuration
+      - CIRCUIT_BREAKER_THRESHOLD=5
+      - CIRCUIT_BREAKER_TIMEOUT_SEC=30
+      
+      # Memory Buffer Configuration
+      - MEMORY_BUFFER_ENABLED=true
+      - MEMORY_BUFFER_MAX_SIZE=10000
+      
+      # CORS Configuration
+      - CORS_ORIGINS=*
+      
+      # Logging Configuration
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+    networks:
+      - ids-network
+    depends_on:
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Feature Engineering Service - Module 2
+  # ==========================================================================
+  feature-engineer:
+    build:
+      context: ../module_2_feature_engineering
+      dockerfile: Dockerfile
+    container_name: ids-feature-engineer
+    environment:
+      # Kafka Configuration
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - KAFKA_INPUT_TOPIC=normalized_logs
+      - KAFKA_OUTPUT_TOPIC=ready_for_model
+      - KAFKA_CONSUMER_GROUP=feature-engineering-group
+      
+      # Window Configuration
+      - WINDOW_SIZE_SEC=60
+      - AGGREGATION_INTERVAL_SEC=10
+      - MIN_EVENTS_THRESHOLD=5
+      - CLEANUP_TIMEOUT_SEC=120
+      
+      # Output Configuration
+      - DATA_DIR=/app/data
+      - SAVE_INTERVAL_SEC=30
+      - INFERENCE_MODE=false
+      
+      # Logging
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+      - ../module_2_feature_engineering/data:/app/module2_data
+    networks:
+      - ids-network
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Kafka UI - Web Interface for Kafka Monitoring (Optional)
+  # ==========================================================================
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: ids-kafka-ui
+    ports:
+      - "8080:8080"
+    environment:
+      - KAFKA_CLUSTERS_0_NAME=ids-cluster
+      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:9092
+      - KAFKA_CLUSTERS_0_ZOOKEEPER=zookeeper:2181
+      - DYNAMIC_CONFIG_ENABLED=true
+    networks:
+      - ids-network
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: unless-stopped
+    profiles:
+      - ui  # Only start when explicitly requested: docker-compose --profile ui up
+
+# ==========================================================================
+# Networks
+# ==========================================================================
+networks:
+  ids-network:
+    driver: bridge
+    name: ids-network
+
+# ==========================================================================
+# Volumes
+# ==========================================================================
+volumes:
+  zookeeper_data:
+    driver: local
+  kafka_data:
+    driver: local

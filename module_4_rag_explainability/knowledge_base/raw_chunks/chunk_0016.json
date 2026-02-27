@@ -1,0 +1,11 @@
+{
+  "text": "lists 5. **Threat Intel Sharing**: Submit IOCs to threat intel platforms 6. **Kill Chain Analysis**: Determine attack stage and scope ## Beaconing Detection ### Statistical Methods - **Jitter Analysis**: Measure variance in connection intervals - **Periodicity Detection**: FFT analysis for regular patterns - **Connection Graph**: Map communication patterns over time\n\n### Thresholds\n| Pattern | Normal | Suspicious |\n|---------|--------|------------|\n| Connection interval StdDev | >30% | <10% |\n| Connections to same IP/day | <50 | >200 |\n| Unique domains/hour | >20 | <5 (same target) |\n\n## Related Techniques\n- T1573: Encrypted Channel\n- T1572: Protocol Tunneling\n- T1090: Proxy\n- T1568: Dynamic Resolution\n\n## References\n- MITRE ATT&CK: https://attack.mitre.org/techniques/T1071/\n- SANS: Detecting Beaconing in Network Traffic\n- NIST: Network-Based Intrusion Detection",
+  "metadata": {
+    "source": "T1071_Application_Layer_Protocol.md",
+    "type": "mitre_attack",
+    "technique_id": "T1071",
+    "title": "Application Layer Protocol",
+    "section": "References",
+    "chunk_id": "78ccb3a6eb06"
+  }
+}

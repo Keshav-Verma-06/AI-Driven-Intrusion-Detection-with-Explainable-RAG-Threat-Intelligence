@@ -1,0 +1,10 @@
+{
+  "text": "actor TTPs ## Investigation Queries ### Splunk - Attack Timeline ```spl index=auth src_ip=$ATTACKER_IP$ | timechart span=1m count by action ``` ### Splunk - Password Spray Detection ```spl index=auth action=failure | stats dc(user) as unique_users count by src_ip | where unique_users > 10 AND count/unique_users < 5 ``` ## Post-Incident Actions\n\n1. **Strengthen Controls**\n   - Enable MFA if not already\n   - Review password policy\n   - Implement CAPTCHA after failures\n\n2. **Update Defenses**\n   - Add attacker IP to permanent blocklist\n   - Tune detection rules based on findings\n   - Update threat intel\n\n3. **User Communication**\n   - Notify targeted users\n   - Remind of password best practices\n   - Alert to phishing risk post-attack\n\n## References\n- MITRE ATT&CK T1110\n- NIST SP 800-63B Digital Identity Guidelines\n- CIS Controls v8 - Control 5: Account Management",
+  "metadata": {
+    "source": "SOC_Playbook_Brute_Force_Lockout.md",
+    "type": "soc_playbook",
+    "title": "Brute Force Lockout",
+    "section": "References",
+    "chunk_id": "be81571fa9a0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "text": "for all remote access and sensitive accounts 3. **Password Policies**: Enforce strong passwords, check against breach databases 4. **Rate Limiting**: Limit login attempts per IP and per account 5. **CAPTCHA**: Implement CAPTCHA after failed attempts 6. **Monitoring**: Alert on authentication anomalies 7. **Credential Hygiene**: Regular password rotation, no password reuse\n\n## Response Playbook\n1. **Immediate**: Block attacking IP at firewall, enable temporary lockout\n2. **Account Review**: Check if any accounts were compromised during attack window\n3. **Password Reset**: Force password reset for targeted accounts\n4. **Source Analysis**: Identify if attack is from known bad IPs, review geolocation\n5. **Log Correlation**: Check for successful auth from suspicious IPs\n6. **User Notification**: Alert users whose accounts were targeted\n7. **MFA Enforcement**: Enable MFA for high-value targets if not already enabled\n\n## Indicators of Compromise\n- Failed login counts exceeding baseline by >3 standard deviations\n- Login attempts using default/common passwords (admin, password123, etc.)\n- Authentication from TOR exit nodes or known proxy services\n- Rapid sequential attempts (sub-second intervals)\n\n## Related Techniques\n- T1078: Valid Accounts (post-compromise)\n- T1021: Remote Services\n- T1133: External Remote Services\n\n## References\n- MITRE ATT&CK: https://attack.mitre.org/techniques/T1110/\n- NIST SP 800-63B: Digital Identity Guidelines - Authentication\n- OWASP: Testing for Brute Force",
+  "metadata": {
+    "source": "T1110_Brute_Force.md",
+    "type": "mitre_attack",
+    "technique_id": "T1110",
+    "title": "Brute Force",
+    "section": "References",
+    "chunk_id": "633c0bd38f62"
+  }
+}

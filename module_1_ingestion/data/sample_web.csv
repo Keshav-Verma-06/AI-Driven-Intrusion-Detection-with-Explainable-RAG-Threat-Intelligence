@@ -1,0 +1,51 @@
+client_ip,timestamp,method,url,protocol,status_code,bytes_sent,referrer,user_agent,response_time_ms
+20.80.185.155,2026-02-25 15:59:17,GET,/../../../etc/passwd,HTTP/1.1,404,94505,-,nikto/2.1.6,3945
+177.82.68.162,2026-02-26 19:04:40,GET,/static/main.css,HTTP/1.1,200,33950,-,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,4233
+172.87.112.213,2026-02-20 18:03:53,PUT,/images/logo.png,HTTP/1.1,404,23939,https://example.com,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0,4185
+2.103.214.212,2026-02-24 18:07:32,POST,/logout,HTTP/1.1,201,80676,https://example.com,Mozilla/5.0 (Linux; Android 13) Chrome/120.0.6099.43,320
+171.189.22.179,2026-02-21 05:22:13,POST,/static/app.js,HTTP/1.1,200,46043,https://example.com,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0,4720
+133.96.2.182,2026-02-26 18:40:36,PUT,/../../../etc/passwd,HTTP/1.1,403,1042,https://google.com,masscan/1.0,1683
+181.216.187.157,2026-02-22 15:47:55,GET,/api/users/123,HTTP/1.1,200,54262,https://example.com,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0,4568
+50.60.117.115,2026-02-25 10:00:11,POST,/api/users/123,HTTP/1.1,200,44459,https://example.com,Mozilla/5.0 (Linux; Android 13) Chrome/120.0.6099.43,427
+166.113.189.21,2026-02-26 13:48:44,POST,/login,HTTP/1.1,200,80573,https://example.com,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0,4269
+67.17.118.158,2026-02-24 16:11:20,GET,/images/logo.png,HTTP/1.1,200,85954,-,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,1290
+193.35.46.141,2026-02-22 13:20:08,PUT,/wp-admin/admin-ajax.php,HTTP/1.1,404,45725,https://google.com,ZmEu,2266
+189.37.150.88,2026-02-25 20:56:47,PUT,/contact,HTTP/1.1,200,75452,https://google.com,Mozilla/5.0 (Linux; Android 13) Chrome/120.0.6099.43,3628
+6.246.59.67,2026-02-26 00:32:53,GET,/images/logo.png,HTTP/1.1,200,88824,https://example.com,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,1884
+214.175.38.142,2026-02-24 21:53:21,GET,/api/orders,HTTP/1.1,404,75297,https://google.com,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0,1498
+140.105.117.52,2026-02-23 17:51:34,GET,/login,HTTP/1.1,404,15812,-,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,4036
+188.140.251.47,2026-02-23 00:58:55,PUT,/dashboard,HTTP/1.1,304,16909,-,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0,4307
+196.235.161.177,2026-02-27 12:30:30,POST,/static/main.css,HTTP/1.1,404,76253,-,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0,2666
+172.217.107.108,2026-02-22 01:19:18,GET,/profile,HTTP/1.1,200,59177,-,Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148,4681
+113.76.242.207,2026-02-27 07:47:12,GET,/images/logo.png,HTTP/1.1,201,82760,https://example.com,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0,4375
+196.83.30.56,2026-02-22 21:20:03,GET,/dashboard,HTTP/1.1,200,59063,https://example.com,Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148,2742
+220.101.89.251,2026-02-23 01:53:00,PUT,/api/users/123,HTTP/1.1,200,63996,https://example.com,Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148,3662
+186.207.36.21,2026-02-25 02:59:23,GET,/api/orders,HTTP/1.1,201,85691,https://google.com,Mozilla/5.0 (Linux; Android 13) Chrome/120.0.6099.43,2192
+106.11.64.187,2026-02-23 15:56:56,DELETE,/api/orders,HTTP/1.1,200,98369,-,Mozilla/5.0 (Linux; Android 13) Chrome/120.0.6099.43,1726
+9.53.134.159,2026-02-25 10:31:44,POST,/index.html,HTTP/1.1,200,40649,-,Mozilla/5.0 (Linux; Android 13) Chrome/120.0.6099.43,2027
+138.166.243.120,2026-02-22 19:45:35,DELETE,/static/main.css,HTTP/1.1,201,70785,-,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,4841
+184.116.45.114,2026-02-23 01:47:27,GET,/login,HTTP/1.1,301,39889,-,Mozilla/5.0 (Linux; Android 13) Chrome/120.0.6099.43,1
+171.153.4.197,2026-02-21 03:35:29,GET,/dashboard,HTTP/1.1,304,71955,https://google.com,Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148,1545
+169.40.216.161,2026-02-23 20:24:52,PUT,/static/app.js,HTTP/1.1,200,91054,https://example.com,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,2228
+7.233.231.70,2026-02-20 06:53:42,GET,/logout,HTTP/1.1,200,6605,https://example.com,Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148,182
+8.252.111.88,2026-02-21 03:22:52,POST,/index.html,HTTP/1.1,200,48779,https://google.com,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,260
+45.98.128.210,2026-02-21 13:05:54,DELETE,/profile,HTTP/1.1,302,32731,https://google.com,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,3629
+141.165.81.162,2026-02-26 13:14:08,PUT,/,HTTP/1.1,200,16109,https://google.com,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0,3943
+25.141.61.102,2026-02-24 13:11:06,DELETE,/contact,HTTP/1.1,200,62394,https://example.com,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0,4885
+167.78.54.33,2026-02-20 05:53:08,DELETE,/dashboard,HTTP/1.1,200,99281,https://google.com,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,3594
+130.250.97.146,2026-02-24 19:51:23,DELETE,/,HTTP/1.1,201,61493,https://google.com,Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148,4905
+193.194.94.227,2026-02-26 17:19:20,PUT,/static/app.js,HTTP/1.1,200,31398,https://google.com,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,519
+171.164.56.25,2026-02-26 11:20:35,GET,/static/app.js,HTTP/1.1,304,4199,-,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,877
+78.36.6.239,2026-02-23 16:41:44,GET,/index.html,HTTP/1.1,200,61449,https://example.com,Mozilla/5.0 (Linux; Android 13) Chrome/120.0.6099.43,498
+194.36.155.20,2026-02-23 21:07:37,DELETE,/logout,HTTP/1.1,404,30379,https://example.com,Mozilla/5.0 (Linux; Android 13) Chrome/120.0.6099.43,3157
+217.183.234.180,2026-02-21 10:02:53,GET,/static/app.js,HTTP/1.1,201,72185,https://google.com,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,4135
+206.220.165.156,2026-02-23 18:39:30,POST,/about,HTTP/1.1,200,72220,https://example.com,Mozilla/5.0 (Linux; Android 13) Chrome/120.0.6099.43,2082
+103.154.3.77,2026-02-24 06:19:23,GET,/static/main.css,HTTP/1.1,200,90502,https://google.com,Mozilla/5.0 (Linux; Android 13) Chrome/120.0.6099.43,4536
+157.187.127.60,2026-02-23 04:08:07,POST,/images/logo.png,HTTP/1.1,404,74688,-,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,633
+174.195.40.200,2026-02-27 02:50:47,POST,/dashboard,HTTP/1.1,200,54694,-,Mozilla/5.0 (Linux; Android 13) Chrome/120.0.6099.43,1858
+183.76.167.129,2026-02-24 09:10:00,DELETE,/profile,HTTP/1.1,201,51595,https://google.com,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0,4876
+175.25.204.68,2026-02-26 00:41:16,DELETE,/index.html,HTTP/1.1,200,17188,-,Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148,3940
+161.220.165.176,2026-02-26 09:31:17,POST,/static/main.css,HTTP/1.1,200,47976,https://google.com,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/15.0,1561
+3.119.102.176,2026-02-22 08:24:57,GET,/images/logo.png,HTTP/1.1,201,14828,https://example.com,Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148,447
+1.169.107.190,2026-02-24 06:39:10,GET,/images/logo.png,HTTP/1.1,404,72032,https://google.com,Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148,1158
+218.138.27.120,2026-02-27 10:49:01,GET,/login,HTTP/1.1,200,86998,https://example.com,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0,2951

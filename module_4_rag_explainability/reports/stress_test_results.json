@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-02-27T16:50:20.834592",
+  "metrics": {
+    "total_samples": 40,
+    "anomalies_detected": 1,
+    "anomalies_explained": 1,
+    "mitre_accuracy_percent": 100.0,
+    "citation_validity_percent": 100.0,
+    "avg_latency_ms": 399.46,
+    "min_latency_ms": 399.46,
+    "max_latency_ms": 399.46
+  },
+  "results": [
+    {
+      "sample_idx": 39,
+      "is_anomaly": true,
+      "anomaly_score": 1.3988111692716287,
+      "severity": "HIGH",
+      "top_features": {
+        "window_duration_sec": -3.3656602857442603,
+        "conn_rate": 2.232770647655745,
+        "unique_dest_count": -0.942054702042266,
+        "port_entropy": -0.8502623563065066,
+        "flow_duration_variance": -0.6843874650476424
+      },
+      "rag_response": {
+        "attack_type": "Network Service Discovery (Port Scan)",
+        "mitre_id": "T1046",
+        "confidence": "MEDIUM",
+        "risk_level": "MEDIUM-HIGH",
+        "explanation": "High port entropy and connection patterns suggest reconnaissance activity. The source IP appears to be scanning for open services, which is a common precursor to exploitation attempts.",
+        "mitigation_steps": [
+          "Block source IP at firewall",
+          "Review exposed services and close unnecessary ports",
+          "Enable rate limiting for connection attempts"
+        ],
+        "cited_sources": [
+          "MITRE ATT&CK T1046",
+          "SOC Playbook: Port Scan Response"
+        ],
+        "_provider": "template",
+        "_anomaly_score": 1.3988111692716287
+      },
+      "latency_ms": 399.4555473327637,
+      "mitre_correct": true,
+      "citations_valid": true,
+      "mitigations_count": 3,
+      "expected_mitre": "Unknown"
+    }
+  ]
+}

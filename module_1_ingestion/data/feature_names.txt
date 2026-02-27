@@ -1,0 +1,10 @@
+conn_rate
+byte_rate
+port_entropy
+error_ratio
+avg_packet_size
+flow_duration_variance
+unique_dest_count
+severity_mean
+event_count
+window_duration_sec

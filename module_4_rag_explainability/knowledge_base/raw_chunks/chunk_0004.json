@@ -1,0 +1,10 @@
+{
+  "text": "#### Eradication - Remove malware from affected systems - Identify and close vulnerabilities exploited - Reset compromised credentials - Update security controls #### Recovery - Restore systems from clean backups - Rebuild compromised systems - Verify system integrity before returning to production - Monitor recovered systems for signs of persistence\n\n### Phase 4: Post-Incident Activity\n**Objective**: Learn from incident and improve defenses.\n\n#### Lessons Learned\n- What happened and when?\n- How well did staff and management perform?\n- Were documented procedures adequate?\n- What information was needed sooner?\n- What would be done differently?\n- What corrective actions can prevent similar incidents?\n\n#### Retention\n- Incident documentation: Minimum 3 years\n- Evidence: As required by policy/legal\n- Logs: 90 days minimum, 1 year recommended\n\n## Network-Specific Guidance\n\n### Common Network Attack Categories\n1. **Denial of Service**: Resource exhaustion attacks\n2. **Intrusion**: Unauthorized system access\n3. **Reconnaissance**: Information gathering activities\n4. **Web Attacks**: Application-layer exploits\n5. **Data Breach**: Unauthorized data access/exfiltration\n\n### Network Incident Indicators\n- Unexpected outbound connections\n- Large data transfers at unusual times\n- Login attempts from unusual locations\n- Configuration changes without change tickets\n- New accounts or elevated privileges\n\n### Evidence Collection for Network Incidents\n1. Capture network traffic (packet capture)\n2. Preserve firewall and router logs\n3. Export SIEM/IDS alerts\n4. Document IP addresses and timestamps\n5. Capture DNS query logs\n\n## References\n- NIST SP 800-61 Rev. 2: https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final\n- NIST Cybersecurity Framework\n- ISO/IEC 27035: Information Security Incident Management",
+  "metadata": {
+    "source": "NIST_SP_800_61_Incident_Handling.md",
+    "type": "nist_guidance",
+    "title": "NIST SP 800 61 Incident Handling",
+    "section": "References",
+    "chunk_id": "2f24ba7c16d2"
+  }
+}

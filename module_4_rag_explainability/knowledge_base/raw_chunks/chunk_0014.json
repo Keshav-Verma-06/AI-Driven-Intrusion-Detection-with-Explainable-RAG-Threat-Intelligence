@@ -1,0 +1,11 @@
+{
+  "text": "2. **Network Segmentation**: Limit outbound access from sensitive systems 3. **Egress Filtering**: Restrict allowed protocols and destinations 4. **DNS Security**: Monitor DNS for tunneling (query lengths, entropy, volume) 5. **Traffic Analysis**: Baseline and alert on unusual outbound traffic patterns 6. **Endpoint Controls**: Restrict USB and cloud storage on sensitive endpoints\n\n## Response Playbook\n1. **Immediate**: Block suspected exfiltration destination IPs/domains\n2. **Traffic Capture**: Begin packet capture for forensic analysis\n3. **Source Identification**: Identify internal host initiating transfer\n4. **Data Assessment**: Determine what data may have been exfiltrated\n5. **Endpoint Forensics**: Investigate source host for malware/compromise\n6. **Contain**: Isolate affected systems from network\n7. **Notification**: Assess breach notification requirements (PII, PHI, etc.)\n\n## Impact Assessment\n- **Confidentiality**: Direct breach of data confidentiality\n- **Compliance**: Potential regulatory violations (GDPR, HIPAA, PCI)\n- **Financial**: Breach costs, fines, legal liability\n- **Reputation**: Customer trust impact, public disclosure\n\n## Volumetric Thresholds\n| Metric | Normal Baseline | Alert Threshold |\n|--------|-----------------|-----------------|\n| Outbound MB/hour | <50 MB | >200 MB |\n| DNS queries/min | <100 | >500 |\n| New external IPs/day | <20 | >100 |\n| Avg outbound packet size | <500 bytes | >1400 bytes |\n\n## Related Techniques\n- T1041: Exfiltration Over C2 Channel\n- T1567: Exfiltration Over Web Service\n- T1071: Application Layer Protocol (C2)\n- T1572: Protocol Tunneling\n\n## References\n- MITRE ATT&CK: https://attack.mitre.org/techniques/T1048/\n- SANS: Detecting Data Exfiltration\n- NIST SP 800-61: Incident Handling - Data Breach Response",
+  "metadata": {
+    "source": "T1048_Exfiltration_Over_Alternative_Protocol.md",
+    "type": "mitre_attack",
+    "technique_id": "T1048",
+    "title": "Exfiltration Over Alternative Protocol",
+    "section": "References",
+    "chunk_id": "07a1fdd08c21"
+  }
+}

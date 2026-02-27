@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "start_time": "2026-02-27T13:21:01.364032+00:00",
+    "end_time": "2026-02-27T13:21:14.986758+00:00"
+  },
+  "results": {
+    "Prometheus": true,
+    "Ingestion API (Module 1)": true,
+    "RAG Service (Module 4)": true,
+    "Grafana (Module 6)": true,
+    "Module 1: Ingestion": {
+      "passed": true,
+      "details": {
+        "benign_sent": 50,
+        "malicious_sent": 10,
+        "errors": 0
+      }
+    },
+    "Module 4: RAG Explainability": {
+      "passed": true,
+      "details": {
+        "attack_type": "Network Service Discovery (Port Scan)",
+        "mitre_id": "T1046",
+        "confidence": "MEDIUM",
+        "risk_level": "MEDIUM-HIGH",
+        "explanation": "High port entropy and connection patterns suggest reconnaissance activity. The source IP appears to be scanning for open services, which is a common precursor to exploitation attempts.",
+        "mitigation_steps": [
+          "Block source IP at firewall",
+          "Review exposed services and close unnecessary ports",
+          "Enable rate limiting for connection attempts"
+        ],
+        "cited_sources": [
+          "MITRE ATT&CK T1046",
+          "SOC Playbook: Port Scan Response"
+        ],
+        "processing_time_ms": 36.85402870178223,
+        "provider": "template",
+        "anomaly_score": 0.92
+      }
+    },
+    "Module 6: Security": {
+      "passed": true,
+      "details": {
+        "auth_test": true,
+        "injection_test": true
+      }
+    },
+    "Module 6: Observability": {
+      "passed": true,
+      "details": {
+        "prometheus": true,
+        "grafana": true,
+        "metrics": true
+      }
+    },
+    "Resilience": {
+      "passed": true,
+      "details": {
+        "note": "Manual verification recommended"
+      }
+    }
+  }
+}

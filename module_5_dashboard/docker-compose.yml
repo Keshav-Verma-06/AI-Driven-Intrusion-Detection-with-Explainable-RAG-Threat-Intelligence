@@ -1,0 +1,38 @@
+# Module 5: Visual SOC Dashboard with Human-in-the-Loop Feedback
+# Docker Compose configuration for the dashboard service
+
+version: '3.8'
+
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: soc-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      - RAG_API_URL=http://rag-service:8003
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    volumes:
+      # Mount data directory for feedback persistence
+      - ./data:/app/data
+      # Mount reports from Module 4 for sample explanations
+      - ../module_4_rag_explainability/reports:/app/reports:ro
+      # Mount feature data from Module 2
+      - ../module_2_feature_engineering/data:/app/features:ro
+    networks:
+      - soc-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  soc-network:
+    driver: bridge
+    name: soc-network
